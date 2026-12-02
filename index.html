@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101523">
+  <meta name="description" content="Adventný kalendár na december 2026. Každá splnená výzva rozsvieti kúsok zasneženej dedinky.">
+  <title>Adventná dedinka · 2026</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2.5 2.85 5.94 6.55.87-4.77 4.52 1.18 6.48L12 17.18l-5.81 3.13 1.18-6.48L2.6 9.31l6.55-.87Z" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" stroke-linejoin="round"/><path d="M15.5 9.1a4 4 0 0 1 0 5.8m2.8-8.6a8 8 0 0 1 0 11.4" stroke-linecap="round"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" stroke-linejoin="round"/><path d="m16 10 5 5m0-5-5 5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 24 24"><path d="M7 9V7a5 5 0 0 1 9-3M5.5 10h13v10h-13Zm6.5 4v2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <main aria-label="Adventná dedinka 2026">
+    <div class="village-tools" role="group" aria-label="Ovládanie kalendára">
+      <button id="find-today" class="primary-button" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Dnešné okienko
+      </button>
+      <button id="sound" class="sound-button" type="button" aria-label="Zvuk" aria-pressed="true" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-sound"/></svg>
+      </button>
+    </div>
+
+    <section class="village-section" aria-label="Adventná dedinka s 24 okienkami">
+      <div class="village" id="village" aria-busy="true">
+        <div class="village-scenery" aria-hidden="true">
+          <picture class="scenery-opening">
+            <source media="(min-width: 57rem)" srcset="./assets/village-night.webp">
+            <img src="./assets/village-lane.webp" alt="" fetchpriority="high">
+          </picture>
+          <img class="scenery-square" src="./assets/village-square.webp" alt="" loading="lazy">
+          <img class="scenery-creek" src="./assets/village-creek.webp" alt="" loading="lazy">
+        </div>
+        <div id="snow" class="snow" aria-hidden="true"></div>
+        <p id="date-note" class="scene-note" hidden></p>
+        <p id="storage-note" class="scene-note storage-note" role="status" hidden></p>
+        <p class="sr-only" role="status" aria-live="polite">Rozsvietené okienka <span id="counter">0 / 24</span></p>
+        <ol id="doors" class="doors" role="list"></ol>
+        <p id="loading" class="loading" role="status">Dedinka sa načítava…</p>
+      </div>
+    </section>
+    <noscript><p class="scene-note">Ak chceš otvárať okienka, povoľ v prehliadači JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="letter" class="letter" aria-labelledby="challenge-title">
+    <div class="letter-body">
+      <button type="button" class="close-button" data-close aria-label="Zavrieť okienko"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <div class="letter-heading">
+        <img src="./assets/sprig.svg" alt="" width="68" height="28">
+        <p id="challenge-date"></p>
+      </div>
+      <h2 id="challenge-title"></h2>
+      <p id="challenge-text"></p>
+      <div id="extra" class="extra" hidden>
+        <p id="extra-label" class="extra-label"></p>
+        <p id="extra-text"></p>
+        <p id="extra-source" class="extra-source" hidden></p>
+      </div>
+      <label class="completion">
+        <input id="completed" type="checkbox">
+        <span class="completion-art" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+        <span>Mám splnené</span>
+      </label>
+    </div>
+  </dialog>
+
+  <dialog id="finale" class="finale" aria-labelledby="finale-title">
+    <div class="finale-inner">
+      <div class="finale-field" id="finale-field" aria-hidden="true"></div>
+      <div class="finale-content">
+        <div class="finale-art" aria-hidden="true">
+          <svg class="finale-halo" viewBox="0 0 360 360">
+            <circle cx="180" cy="180" r="152" stroke-dasharray="1 9" opacity=".7"/>
+            <circle cx="180" cy="180" r="140" opacity=".36"/>
+            <circle cx="180" cy="180" r="126" opacity=".19"/>
+            <g fill="#ffe5a0" stroke="none">
+              <path d="M180 11q2 15 16 17-14 3-16 17-3-14-17-17 14-2 17-17Z"/>
+              <path d="M44 97q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13Zm272 0q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13Z"/>
+              <path d="M91 52q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Zm178 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+            </g>
+            <path d="M39 64h12m-6-6v12m258 0h12m-6-6v12M138 70h10m-5-5v10m67-10h10m-5-5v10M81 148h10m-5-5v10m183-11h10m-5-5v10" opacity=".65" />
+          </svg>
+          <img class="finale-home" src="./assets/objects/chalet.webp" alt="">
+          <img class="finale-tree" src="./assets/objects/tree.webp" alt="">
+          <img class="finale-home" src="./assets/objects/chapel.webp" alt="">
+        </div>
+        <div class="finale-message">
+          <h2 id="finale-title">ŠŤASTNÉ A VESELÉ!</h2>
+          <p>V dedinke svieti všetkých 24 okienok.</p>
+          <div class="finale-actions">
+            <button type="button" class="primary-button" data-close>Späť do dedinky</button>
+            <button type="button" class="melody-button" id="play-melody" hidden>Zahrať melódiu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,298 @@
+{
+  "fixed": {
+    "1": {
+      "id": "day-01",
+      "category": "christmas",
+      "title": "Tak sa začína advent!",
+      "challenge": "Otvor prvé okienko kalendára.",
+      "extra": {
+        "type": "fact",
+        "text": "Tradícia adventných kalendárov má korene v Nemecku 19. storočia. Dnes začínaš svoju vlastnú malú vianočnú tradíciu."
+      }
+    },
+    "24": {
+      "id": "day-24",
+      "category": "christmas",
+      "title": "Zlaté prasiatko",
+      "challenge": "Vydrž až do večere nepapať, aby si uvidel zlaté prasiatko.",
+      "extra": {
+        "type": "fact",
+        "text": "Kedysi deti na Štedrý deň verili, že za pôst uvidia na stene zlaté prasiatko. Pôst dodrž len vtedy, ak ti to zdravotný stav dovoľuje; nezabúdaj piť vodu."
+      }
+    }
+  },
+  "pool": [
+    {
+      "id": "challenge-001",
+      "category": "adventure",
+      "title": "Vianočný beh",
+      "challenge": "Obuj si tenisky a vybehni von aspoň na 20 minút. Tempo nie je dôležité.",
+      "extra": {
+        "type": "fact",
+        "text": "Snehové kryštáliky majú šesťnásobnú súmernosť vďaka tomu, ako sa molekuly vody usporadúvajú v ľade."
+      }
+    },
+    {
+      "id": "challenge-002",
+      "category": "growth",
+      "title": "Offline deň",
+      "challenge": "Preži celý deň bez používania mobilu, s výnimkou nevyhnutných situácií.",
+      "extra": {
+        "type": "reflection",
+        "text": "Kedy si naposledy niekde čakal bez toho, aby si automaticky vytiahol mobil?"
+      }
+    },
+    {
+      "id": "challenge-003",
+      "category": "growth",
+      "title": "Stratený v príbehu",
+      "challenge": "Venuj aspoň 30 minút čítaniu knihy.",
+      "extra": {
+        "type": "reflection",
+        "text": "Ktorú knihu by si si najradšej prečítal ešte raz, ak by si mohol zabudnúť jej dej?"
+      }
+    },
+    {
+      "id": "challenge-004",
+      "category": "social",
+      "title": "Ako sa to celé začalo",
+      "challenge": "Popros rodičov, aby ti porozprávali svoj príbeh lásky. Ako sa spoznali a aké boli ich začiatky?",
+      "extra": {
+        "type": "reflection",
+        "text": "Predtým, než sa tvoji rodičia stali rodičmi, mali svoje vlastné sny, plány a dobrodružstvá. Koľko z nich poznáš?"
+      }
+    },
+    {
+      "id": "challenge-005",
+      "category": "christmas",
+      "title": "Chvíľa pokoja",
+      "challenge": "Navštív kostol. Zúčastni sa omše alebo si jednoducho chvíľu poseď v tichu.",
+      "extra": {
+        "type": "fact",
+        "text": "Koleda Tichá noc zaznela prvýkrát na Štedrý večer v roku 1818 v kostole v rakúskom Oberndorfe."
+      }
+    },
+    {
+      "id": "challenge-006",
+      "category": "christmas",
+      "title": "Vianočná klasika",
+      "challenge": "Pozri si vianočný film, ktorý si ešte nikdy nevidel.",
+      "extra": {
+        "type": "fact",
+        "text": "Film Sám doma z roku 1990 bol v roku 2023 zaradený do amerického Národného filmového registra, aby sa zachoval pre budúce generácie."
+      }
+    },
+    {
+      "id": "challenge-007",
+      "category": "social",
+      "title": "Tajný Ježiško",
+      "challenge": "Urob niekomu radosť bez toho, aby zistil, že za tým stojíš ty.",
+      "extra": {
+        "type": "fact",
+        "text": "Na Islande podľa vianočného folklóru prichádza postupne až 13 vianočných nezbedníkov. Deti im nechávajú topánku pri okne, aby do nej dostali drobný darček."
+      }
+    },
+    {
+      "id": "challenge-009",
+      "category": "adventure",
+      "title": "Svetielka v uliciach",
+      "challenge": "Vyber sa na aspoň 30-minútovú večernú prechádzku a nájdi najkrajšiu vianočnú výzdobu vo svojom okolí.",
+      "extra": {
+        "type": "fact",
+        "text": "Vo švédskom meste Gävle sa od roku 1966 stavia obrovská vianočná koza zo slamy."
+      }
+    },
+    {
+      "id": "challenge-010",
+      "category": "courage",
+      "title": "Malá odvaha",
+      "challenge": "Začni krátky rozhovor s niekým, koho nepoznáš.",
+      "extra": {
+        "type": "reflection",
+        "text": "Každý človek, ktorého dnes dobre poznáš, bol pre teba kedysi cudzím človekom."
+      }
+    },
+    {
+      "id": "challenge-012",
+      "category": "adventure",
+      "title": "Výlet do neznáma",
+      "challenge": "Navštív miesto vo svojom okolí, na ktorom si ešte nikdy nebol.",
+      "extra": {
+        "type": "reflection",
+        "text": "Keby si bol turistom vo vlastnom meste, kam by si sa išiel pozrieť?"
+      }
+    },
+    {
+      "id": "challenge-013",
+      "category": "growth",
+      "title": "Dobré ráno",
+      "challenge": "Vstaň zajtra o hodinu skôr než zvyčajne (a venuj tento čas niečomu príjemnému).",
+      "extra": {
+        "type": "fact",
+        "text": "Počas zimného slnovratu zažívame na Slovensku najkratší deň a najdlhšiu noc v roku. Odvtedy sa dni postupne predlžujú."
+      }
+    },
+    {
+      "id": "challenge-015",
+      "category": "social",
+      "title": "Úprimný kompliment",
+      "challenge": "Povedz trom rôznym ľuďom niečo pekné, čo si na nich skutočne vážiš.",
+      "extra": {
+        "type": "reflection",
+        "text": "Spomenieš si na kompliment, ktorý ti niekto povedal pred rokmi a dodnes si ho pamätáš?"
+      }
+    },
+    {
+      "id": "challenge-016",
+      "category": "reflection",
+      "title": "List do budúcnosti",
+      "challenge": "Napíš krátky list svojmu budúcemu ja, ktorý si otvoríš o rok.",
+      "extra": {
+        "type": "reflection",
+        "text": "Čo dnes považuješ za veľký problém, na ktorom ti možno o rok už vôbec nebude záležať?"
+      }
+    },
+    {
+      "id": "challenge-017",
+      "category": "social",
+      "title": "Radosť z dávania",
+      "challenge": "Vyber niečo, čo už nepotrebuješ, ale niekomu inému by to mohlo urobiť radosť. Daruj mu to.",
+      "extra": {
+        "type": "quote",
+        "text": "Darovanému koňovi na zuby nepozeraj.",
+        "attribution": "Príslovie"
+      }
+    },
+    {
+      "id": "challenge-018",
+      "category": "christmas",
+      "title": "Vianočný DJ",
+      "challenge": "Vytvor si vlastný vianočný playlist s minimálne desiatimi skladbami.",
+      "extra": {
+        "type": "fact",
+        "text": "V Japonsku sa vyprážané kura z KFC stalo obľúbeným vianočným jedlom vďaka reklamnej kampani."
+      }
+    },
+    {
+      "id": "challenge-019",
+      "category": "growth",
+      "title": "Konečne hotovo",
+      "challenge": "Dokonči jednu vec, ktorú už dlhšie odkladáš.",
+      "extra": {
+        "type": "quote",
+        "text": "Čo môžeš urobiť dnes, neodkladaj na zajtra.",
+        "attribution": "Príslovie"
+      }
+    },
+    {
+      "id": "challenge-022",
+      "category": "adventure",
+      "title": "Pohľad z výšky",
+      "challenge": "Vyber sa na kopec, rozhľadňu alebo iné miesto s pekným výhľadom.",
+      "extra": {
+        "type": "fact",
+        "text": "V zime vidíme na severnej pologuli Slnko nižšie nad obzorom, preto sú pri rovnakom čase dňa tiene spravidla dlhšie než v lete."
+      }
+    },
+    {
+      "id": "challenge-026",
+      "category": "courage",
+      "title": "Sám so sebou",
+      "challenge": "Choď sám do kaviarne a uži si chvíľu bez mobilu a spoločnosti.",
+      "extra": {
+        "type": "reflection",
+        "text": "Nemusí byť každý deň produktívny, aby bol hodnotný."
+      }
+    },
+    {
+      "id": "challenge-027",
+      "category": "christmas",
+      "title": "Vlastnými rukami",
+      "challenge": "Vyrob jednoduchú vianočnú ozdobu z toho, čo máš doma.",
+      "extra": {
+        "type": "fact",
+        "text": "Už zo začiatku 17. storočia máme zo Štrasburgu záznamy o zdobených vianočných stromčekoch. Tradícia sa v oblasti horného Rýna rozvíjala ešte skôr."
+      }
+    },
+    {
+      "id": "challenge-030",
+      "category": "growth",
+      "title": "Čistý štart",
+      "challenge": "Zbav sa desiatich nepotrebných vecí, ktoré ti doma zaberajú miesto.",
+      "extra": {
+        "type": "reflection",
+        "text": "Koľko vecí, po ktorých si kedysi túžil, dnes považuješ za samozrejmosť?"
+      }
+    },
+    {
+      "id": "challenge-031",
+      "category": "christmas",
+      "title": "Vianočná pohľadnica",
+      "challenge": "Napíš niekomu skutočnú, ručne písanú vianočnú pohľadnicu.",
+      "extra": {
+        "type": "fact",
+        "text": "Prvá komerčne vydaná vianočná pohľadnica vznikla v Anglicku v roku 1843. Za jej vznikom stál Henry Cole."
+      }
+    },
+    {
+      "id": "challenge-033",
+      "category": "social",
+      "title": "Ďakujem",
+      "challenge": "Poďakuj človeku, ktorý pozitívne ovplyvnil tvoj život, a povedz mu prečo.",
+      "extra": {
+        "type": "reflection",
+        "text": "Kto ti v živote pomohol viac, než si možno sám uvedomuje?"
+      }
+    },
+    {
+      "id": "challenge-040",
+      "category": "social",
+      "title": "Malá oslava života",
+      "challenge": "Zorganizuj spontánne stretnutie s niekým, koho máš rád.",
+      "extra": {
+        "type": "reflection",
+        "text": "Možno práve teraz prežívaš obdobie, na ktoré budeš raz nostalgicky spomínať."
+      }
+    },
+    {
+      "id": "challenge-041",
+      "category": "christmas",
+      "title": "List Ježiškovi",
+      "challenge": "Napíš list Ježiškovi tak, ako keď si bol dieťa. Tentoraz si však želaj iba veci, ktoré sa nedajú kúpiť.",
+      "extra": {
+        "type": "reflection",
+        "text": "Spomeň si, na čo si sa najviac tešil počas Vianoc, keď si mal desať rokov. Je to dnes inak?"
+      }
+    },
+    {
+      "id": "challenge-042",
+      "category": "courage",
+      "title": "Vianočný otužilec",
+      "challenge": "Na konci dnešnej sprchy si dopraj 30 sekúnd chladnej vody, ak ti to zdravotný stav dovoľuje.",
+      "extra": {
+        "type": "fact",
+        "text": "Vo Fínsku patrí k tradičnému Štedrému dňu návšteva sauny."
+      }
+    },
+    {
+      "id": "challenge-046",
+      "category": "adventure",
+      "title": "ZSSK enjoyer",
+      "challenge": "Odvez sa niekam vlakom. Pokojne len o jednu zastávku, aj cesta môže byť zážitkom.",
+      "extra": {
+        "type": "fact",
+        "text": "V roku 1840 otvorili železničný úsek z Bratislavy do Svätého Jura. Vozne vtedy ešte ťahali kone, nie lokomotívy."
+      }
+    },
+    {
+      "id": "challenge-047",
+      "category": "social",
+      "title": "Objatie pre mamu",
+      "challenge": "Choď objať svoju mamu. Len tak, bez špeciálneho dôvodu.",
+      "extra": {
+        "type": "reflection",
+        "text": "Nie všetko, čo pre nás niekto znamená, sa dá vyjadriť slovami."
+      }
+    }
+  ]
+}
