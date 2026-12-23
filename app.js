@@ -56,6 +56,97 @@ let savedScroll;
 let unsupportedStorage = false;
 let audio;
 
+// Skrytá funkcia: okienka otvorené v poradí písmen hesla v abecede (A = 1).
+// HESLO = 8, 5, 19, 12, 15. Heslo musí byť bez diakritiky a iba z písmen A–X.
+const SECRET_WORD = "HESLO";
+const SECRET_SEQUENCE = [...SECRET_WORD].map(char => char.charCodeAt(0) - 64);
+const SECRET_GIF_ID = "15806768545979774296";
+const SECRET_GIF_URL = `https://tenor.com/view/jester-entertaining-princess-jester-dancing-princess-jester-court-jester-princess-gif-${SECRET_GIF_ID}`;
+const recentDoors = []; // posledné kliknuté okienka, najstaršie je prvé
+let secretDialog;
+
+// Zapamätá si okienko a vráti true, ak posledné kliknutia tvoria heslo.
+function rememberDoor(day) {
+  recentDoors.push(day);
+  if (recentDoors.length > SECRET_SEQUENCE.length) recentDoors.shift();
+  return SECRET_SEQUENCE.every((value, index) => recentDoors[index] === value);
+}
+
+const secretStyles = `
+  .secret { box-sizing: border-box; width: min(94vw, 440px); max-height: 92vh; margin: auto; padding: 3.2rem 0 1.5rem;
+    overflow: hidden auto; border: 2px solid #e8c36a; border-radius: 20px; background: #14213d; color: #fff8e7; text-align: center; }
+  .secret::backdrop { background: rgb(5 10 25 / .88); }
+  .secret-close { position: absolute; top: .6rem; right: .6rem; width: 2.4rem; height: 2.4rem; border: 0;
+    border-radius: 50%; background: #fff8e7; color: #14213d; font-size: 1.1rem; cursor: pointer; }
+  .secret-window { position: relative; width: 72%; margin: 0 auto; aspect-ratio: 1.09375; perspective: 900px;
+    border: 8px solid #7a3f20; border-radius: 10px; background: #000; animation: secret-knock 5s both; }
+  .secret-window iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .secret-shutter { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1;
+    background: repeating-linear-gradient(#9d2f2f 0 18px, #842424 18px 22px); animation: 5s ease-in-out both; }
+  .secret-shutter::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #e8c36a; }
+  .secret-left { left: 0; transform-origin: left; animation-name: secret-left; }
+  .secret-right { right: 0; transform-origin: right; animation-name: secret-right; }
+  .secret-left::after { right: 8px; }
+  .secret-right::after { left: 8px; }
+  .secret-spark { position: absolute; left: 50%; top: 45%; z-index: 2; color: #ffe39a; font-style: normal;
+    pointer-events: none; opacity: 0; animation: secret-spark 1.6s 3.4s ease-out both; }
+  .secret p { margin: 1.2rem 1rem .4rem; font-size: 1.25rem; }
+  .secret a { color: #e8c36a; font-size: .8rem; }
+  @keyframes secret-knock {
+    0%, 12%, 24%, 36%, 48%, 70%, 100% { transform: none; box-shadow: 0 0 0 #ffd36b; }
+    14%, 38% { transform: rotate(-2deg); } 17%, 41% { transform: rotate(2deg); }
+    50%, 56%, 62% { transform: rotate(-3deg) scale(1.03); } 53%, 59%, 65% { transform: rotate(3deg) scale(1.03); }
+    72% { box-shadow: 0 0 70px 24px #ffd36b; }
+  }
+  @keyframes secret-left { 0%, 52% { transform: none; } 66% { transform: rotateY(-14deg); } 72% { transform: rotateY(-7deg); } 100% { transform: rotateY(-108deg); } }
+  @keyframes secret-right { 0%, 52% { transform: none; } 66% { transform: rotateY(14deg); } 72% { transform: rotateY(7deg); } 100% { transform: rotateY(108deg); } }
+  @keyframes secret-spark { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(240deg) scale(1.8); } }
+  .secret.no-motion * { animation-duration: 1ms; animation-delay: 0s; }
+`;
+
+function showSecret() {
+  const dialog = document.createElement("dialog");
+  dialog.className = motion.matches ? "secret no-motion" : "secret";
+  dialog.setAttribute("aria-label", "Tajné okienko");
+  const sparks = Array.from({ length: 28 }, (_, index) => {
+    const angle = index / 28 * Math.PI * 2;
+    const reach = 110 + index % 4 * 35;
+    return `<i class="secret-spark" aria-hidden="true" style="--dx:${Math.round(Math.cos(angle) * reach)}px; --dy:${Math.round(Math.sin(angle) * reach)}px">✦</i>`;
+  }).join("");
+  dialog.innerHTML = `
+    <style>${secretStyles}</style>
+    <button type="button" class="secret-close" aria-label="Zavrieť">✕</button>
+    <div class="secret-window">
+      <iframe src="https://tenor.com/embed/${SECRET_GIF_ID}" title="Tancujúci šašo zabáva princeznú"></iframe>
+      <div class="secret-shutter secret-left"></div>
+      <div class="secret-shutter secret-right"></div>
+    </div>
+    ${sparks}
+    <p role="status">Niekto klope zvnútra…</p>
+    <a href="${SECRET_GIF_URL}" target="_blank" rel="noopener" hidden>GIF zo služby Tenor</a>`;
+
+  const reveal = setTimeout(() => {
+    dialog.querySelector("p").textContent = "Tajné okienko je otvorené!";
+    dialog.querySelector("a").hidden = false;
+    for (const shutter of dialog.querySelectorAll(".secret-shutter")) shutter.style.pointerEvents = "none";
+    playSound("complete");
+  }, motion.matches ? 0 : 5000);
+
+  dialog.querySelector(".secret-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    clearTimeout(reveal);
+    dialog.remove();
+    secretDialog = undefined;
+    if (!letter.open && !finale.open) restoreScroll();
+  });
+
+  secretDialog = dialog;
+  document.body.append(dialog);
+  lockScroll();
+  dialog.showModal();
+  playSound("open");
+}
+
 function browserSeed() {
   return crypto.getRandomValues(new Uint32Array(1))[0];
 }
@@ -185,13 +276,22 @@ function selectDoor(day, button) {
   if (currentDate !== today) refreshDate();
   if (finale.open || doorStatus(state, day, today).locked) return;
   returnFocus = button;
-  if (!openDoor(state, day, instant)) {
+  const secretUnlocked = rememberDoor(day);
+  const newlyOpened = openDoor(state, day, instant);
+  if (newlyOpened) {
+    save();
+    renderDoor(day, doorViews.get(day));
+  }
+  if (secretUnlocked) {
+    recentDoors.length = 0;
+    showSecret();
+    return;
+  }
+  if (!newlyOpened) {
     showLetter(day);
     return;
   }
 
-  save();
-  renderDoor(day, doorViews.get(day));
   playSound("open");
   if (motion.matches) {
     showLetter(day);
@@ -246,7 +346,7 @@ function showLetter(day) {
 }
 
 function showFinale(withSound = false) {
-  if (!canCelebrate(state, today) || finale.open) return;
+  if (!canCelebrate(state, today) || finale.open || secretDialog) return;
   if (letter.open) letter.close();
   returnFocus ??= doorViews.get(24)?.button;
   lockScroll();
